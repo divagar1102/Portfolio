@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Divagar Manivasagan — SDET</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --bg2: #0f0f0f;
+    --bg3: #161616;
+    --border: rgba(255,255,255,0.07);
+    --border-strong: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --text-muted: #8a8682;
+    --text-faint: #4a4845;
+    --accent: #b8ff6e;
+    --accent2: #6effd4;
+    --accent-dim: rgba(184,255,110,0.12);
+    --font-head: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-serif: 'Lora', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-head);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--accent); color: #000; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--text-faint); border-radius: 2px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 3rem;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 60% at 80% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(184,255,110,0.3);
+    border-radius: 999px;
+    padding: 0.35rem 0.9rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero-name {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .hero-name .line2 { color: var(--accent); }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .hero-meta span { display: flex; align-items: center; gap: 0.4rem; }
+  .hero-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-faint); }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--accent);
+    color: #000;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-right: 1rem;
+  }
+
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,255,110,0.25); }
+
+  .hero-cta-ghost {
+    display: inline-block;
+    border: 1px solid var(--border-strong);
+    color: var(--text-muted);
+    font-family: var(--font-head);
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 0.85rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .hero-cta-ghost:hover { border-color: var(--text-muted); color: var(--text); }
+
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .hero-card {
+    background: var(--bg3);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 320px;
+    position: relative;
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, rgba(184,255,110,0.2), transparent 50%);
+    z-index: -1;
+  }
+
+  .hc-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.5rem;
+  }
+
+  .hc-stat {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .hc-stat span { color: var(--accent); }
+  .hc-desc { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); }
+
+  .hc-divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+
+  .hc-row { display: flex; justify-content: space-between; gap: 1rem; }
+  .hc-mini .hc-stat { font-size: 1.6rem; }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem; left: 3rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .scroll-hint::after {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--text-faint);
+    animation: extend 2s ease-in-out infinite;
+  }
+
+  @keyframes extend {
+    0%,100% { width: 40px; opacity: 0.5; }
+    50% { width: 70px; opacity: 1; }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 7rem 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-title em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  /* ── ABOUT ── */
+  #about .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.85;
+    font-family: var(--font-serif);
+  }
+
+  .about-text strong { color: var(--text); font-family: var(--font-head); font-style: normal; font-weight: 600; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .stat-box {
+    background: var(--bg2);
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: background 0.2s;
+  }
+
+  .stat-box:hover { background: var(--bg3); }
+
+  .stat-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+
+  .exp-left { padding-top: 0.15rem; }
+
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .exp-company {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--accent-dim);
+    color: var(--accent);
+    margin-top: 0.5rem;
+  }
+
+  .exp-role {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .exp-project {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent2);
+    margin-bottom: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--text-faint);
+  }
+
+  .exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .exp-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .exp-item:hover .exp-tag { border-color: var(--border-strong); color: var(--text-muted); }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: flex; flex-direction: column; gap: 2.5rem; }
+
+  .skill-category {}
+
+  .skill-cat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .skill-cat-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    background: var(--bg2);
+    transition: all 0.18s;
+    cursor: default;
+  }
+
+  .pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .pill.accent {
+    border-color: rgba(184,255,110,0.3);
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-block {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .edu-block:first-of-type { border-top: 1px solid var(--border); }
+
+  .edu-year {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    padding-top: 0.2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .edu-degree {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-school {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-detail {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+  }
+
+  /* ── AWARDS ── */
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 3rem;
+  }
+
+  .award-card {
+    background: var(--bg2);
+    padding: 1.75rem 1.5rem;
+    transition: background 0.2s;
+  }
+
+  .award-card:hover { background: var(--bg3); }
+
+  .award-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .award-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .award-org {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-faint);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CERTS ── */
+  .cert-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cert-row:first-of-type { border-top: 1px solid var(--border); }
+
+  .cert-icon-wrap {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .cert-name { font-size: 0.95rem; font-weight: 600; }
+  .cert-by {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    margin-top: 0.2rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-faint);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.25rem; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 7rem 1.5rem 3rem;
+      min-height: auto;
+      gap: 3rem;
+    }
+
+    .hero-right { justify-content: flex-start; }
+    .hero-card { width: 100%; max-width: 340px; }
+
+    section { padding: 5rem 1.5rem; }
+
+    #about .about-grid { grid-template-columns: 1fr; }
+
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-block { grid-template-columns: 1fr; gap: 0.5rem; }
+
+    footer { padding: 2rem 1.5rem; flex-direction: column; align-items: flex-start; }
+
+    .scroll-hint { left: 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-name { font-size: 2.8rem; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">DM<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#education">education</a></li>
+    <li><a href="#awards">awards</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-grid"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">Available for opportunities</div>
+
+    <h1 class="hero-name">
+      Divagar<br />
+      <span class="line2">Manivasagan.</span>
+    </h1>
+
+    <p class="hero-title">Software Development Engineer in Test</p>
+
+    <div class="hero-meta">
+      <span>divagar429@gmail.com</span>
+      <span class="dot"></span>
+      <span>(+91) 9345727714</span>
+      <span class="dot"></span>
+      <span>Bangalore, KA</span>
+    </div>
+
+    <div>
+      <a href="mailto:divagar429@gmail.com" class="hero-cta" onclick="window.location.href='mailto:divagar429@gmail.com'; return false;">Get in touch ↗</a>
+      <a href="https://github.com/divagar1102" target="_blank" rel="noopener noreferrer" class="hero-cta-ghost">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/divagar-manivasagan" target="_blank" rel="noopener noreferrer" class="hero-cta-ghost">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card">
+      <p class="hc-label">Years of experience</p>
+      <p class="hc-stat">3<span>+</span></p>
+      <p class="hc-desc">Enterprise automation engineering</p>
+
+      <div class="hc-divider"></div>
+
+      <div class="hc-row">
+        <div class="hc-mini">
+          <p class="hc-label">Awards</p>
+          <p class="hc-stat">4<span>×</span></p>
+          <p class="hc-desc">from Mphasis Ltd</p>
+        </div>
+        <div class="hc-mini">
+          <p class="hc-label">Stability boost</p>
+          <p class="hc-stat">30<span>%</span></p>
+          <p class="hc-desc">CI pipeline execution</p>
+        </div>
+      </div>
+
+      <div class="hc-divider"></div>
+
+      <div>
+        <p class="hc-label">Current project</p>
+        <p style="font-size:0.85rem;color:var(--text);font-weight:600;">Charles Schwab</p>
+        <p class="hc-desc" style="margin-top:0.2rem;">Stock Plan Service — Brokerage Automation</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">scroll</div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="section-num">01 About</span>
+  <h2 class="section-title">Passionate about <em>quality</em><br />at every layer of the stack.</h2>
+
+  <div class="about-grid">
+    <div class="fade-up">
+      <p class="about-text">
+        I'm a <strong>detail-obsessed SDET</strong> with 3 years of hands-on experience architecting
+        scalable automation frameworks and driving test quality in high-stakes enterprise environments.
+        I specialise in <strong>Selenium-Java automation</strong>, robust API validation, and
+        CI/CD-integrated regression pipelines.
+      </p>
+      <br />
+      <p class="about-text">
+        Currently at <strong>Mphasis Pvt Ltd</strong>, I've contributed to the automation strategy
+        for <strong>Charles Schwab's Stock Plan Service</strong>, improving execution stability by
+        30% and reducing test authoring time by 25% using AI-assisted development with GitHub Copilot.
+        I build systems that teams can trust — at scale, across releases, without manual babysitting.
+      </p>
+    </div>
+
+    <div class="stats-grid fade-up">
+      <div class="stat-box">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Years of SDET experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">30%</div>
+        <div class="stat-label">CI stability improvement</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">25%</div>
+        <div class="stat-label">Faster test authoring via AI</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">4×</div>
+        <div class="stat-label">Performance awards won</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <span class="section-num">02 Experience</span>
+  <h2 class="section-title">Where I've <em>worked.</em></h2>
+
+  <div class="exp-list">
+
+    <div class="exp-item fade-up">
+      <div class="exp-left">
+        <span class="exp-date">May 2023 — Present</span>
+        <p class="exp-company">Mphasis Pvt Ltd</p>
+        <p class="exp-company" style="color:var(--text-faint);font-size:0.8rem;">Bangalore, KA</p>
+        <span class="exp-badge">Current</span>
+      </div>
+      <div class="exp-right">
+        <p class="exp-role">QA Test Automation Engineer</p>
+        <p class="exp-project">▸ Project: Charles Schwab — Stock Plan Service</p>
+        <ul class="exp-bullets">
+          <li>Architected and enhanced a scalable Selenium-Java automation framework using TestNG, Maven, and design patterns — implementing reusable utilities, dynamic locators, and YAML-based object repositories to reduce maintenance effort significantly.</li>
+          <li>Leveraged GitHub Copilot (Claude Opus/Sonnet agent) for AI-assisted test script generation, edge-case suggestion, and code review — cutting test authoring time by 25% and boosting regression coverage consistency.</li>
+          <li>Performed end-to-end API validation using Postman, Swagger, and Rest Assured, ensuring data accuracy and robust error handling across brokerage workflows.</li>
+          <li>Integrated automation pipelines with Jenkins CI/CD, enabling automated regression execution on every build and improving release confidence across multiple environments.</li>
+          <li>Improved automation reliability by identifying flaky tests, optimising locators, and implementing explicit wait strategies — increasing CI execution stability by 30%.</li>
+          <li>Built automated reporting and quality metrics dashboards using TestNG reports, enabling stakeholders to track execution trends, defect leakage, and regression coverage for release readiness.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Selenium WebDriver</span>
+          <span class="exp-tag">Java</span>
+          <span class="exp-tag">TestNG</span>
+          <span class="exp-tag">Cucumber BDD</span>
+          <span class="exp-tag">Rest Assured</span>
+          <span class="exp-tag">Jenkins</span>
+          <span class="exp-tag">Maven</span>
+          <span class="exp-tag">GitHub Copilot</span>
+          <span class="exp-tag">YAML</span>
+          <span class="exp-tag">POM</span>
+          <span class="exp-tag">Jira / Azure</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item fade-up">
+      <div class="exp-left">
+        <span class="exp-date">Nov 2022 — Feb 2023</span>
+        <p class="exp-company">Shiash InfoTech</p>
+        <p class="exp-company" style="color:var(--text-faint);font-size:0.8rem;">Chennai, TN</p>
+      </div>
+      <div class="exp-right">
+        <p class="exp-role">Java Development Intern</p>
+        <ul class="exp-bullets">
+          <li>Contributed to Java-based application development — implementing core modules, debugging issues, and improving code reliability under senior engineer guidance in an Agile environment.</li>
+          <li>Improved code quality and problem-solving efficiency through active participation in code reviews, iterative development cycles, and application logic debugging.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Core Java</span>
+          <span class="exp-tag">OOP</span>
+          <span class="exp-tag">Agile</span>
+          <span class="exp-tag">Code Review</span>
+          <span class="exp-tag">Debugging</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <span class="section-num">03 Skills</span>
+  <h2 class="section-title">Tools of <em>the trade.</em></h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-category fade-up">
+      <p class="skill-cat-label">Languages</p>
+      <div class="skill-pills">
+        <span class="pill accent">Java</span>
+        <span class="pill">Core Java</span>
+        <span class="pill">OOP</span>
+        <span class="pill">Collections</span>
+        <span class="pill">Exception Handling</span>
+        <span class="pill">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-category fade-up">
+      <p class="skill-cat-label">Test Automation</p>
+      <div class="skill-pills">
+        <span class="pill accent">Selenium WebDriver</span>
+        <span class="pill accent">Cucumber BDD</span>
+        <span class="pill">TestNG</span>
+        <span class="pill">JUnit</span>
+        <span class="pill">Hybrid Framework</span>
+        <span class="pill">POM</span>
+        <span class="pill">YAML Object Repository</span>
+        <span class="pill">Dynamic Locators</span>
+      </div>
+    </div>
+
+    <div class="skill-category fade-up">
+      <p class="skill-cat-label">API & Backend</p>
+      <div class="skill-pills">
+        <span class="pill accent">Rest Assured</span>
+        <span class="pill">Postman</span>
+        <span class="pill">Swagger</span>
+        <span class="pill">MySQL</span>
+        <span class="pill">Oracle SQL</span>
+        <span class="pill">JSON / XML</span>
+      </div>
+    </div>
+
+    <div class="skill-category fade-up">
+      <p class="skill-cat-label">DevOps & CI/CD</p>
+      <div class="skill-pills">
+        <span class="pill accent">Jenkins</span>
+        <span class="pill">GitHub</span>
+        <span class="pill">Maven</span>
+        <span class="pill">GitHub Copilot</span>
+        <span class="pill">Eclipse</span>
+        <span class="pill">IntelliJ IDEA</span>
+      </div>
+    </div>
+
+    <div class="skill-category fade-up">
+      <p class="skill-cat-label">Testing Types & Practices</p>
+      <div class="skill-pills">
+        <span class="pill">Functional Testing</span>
+        <span class="pill">Regression Testing</span>
+        <span class="pill">Security Testing</span>
+        <span class="pill">System Testing</span>
+        <span class="pill">Component Testing</span>
+        <span class="pill">UAT</span>
+        <span class="pill">Test Planning</span>
+        <span class="pill">Test Case Design</span>
+        <span class="pill">Defect Management</span>
+        <span class="pill">Root Cause Analysis</span>
+        <span class="pill">QA Documentation</span>
+      </div>
+    </div>
+
+    <div class="skill-category fade-up">
+      <p class="skill-cat-label">Methodologies & Tools</p>
+      <div class="skill-pills">
+        <span class="pill">Agile</span>
+        <span class="pill">SDLC</span>
+        <span class="pill">STLC</span>
+        <span class="pill">Jira</span>
+        <span class="pill">Azure DevOps</span>
+        <span class="pill">Defect Lifecycle Management</span>
+        <span class="pill">TestNG Reports</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <span class="section-num">04 Education</span>
+  <h2 class="section-title">Academic <em>background.</em></h2>
+
+  <div class="fade-up">
+    <div class="edu-block">
+      <p class="edu-year">2018 — 2022</p>
+      <div>
+        <p class="edu-degree">B.Tech — Information Technology</p>
+        <p class="edu-school">Hindusthan College of Engineering and Technology</p>
+        <p class="edu-detail">Anna University · Tamil Nadu</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <span class="section-num">05 Awards & Certifications</span>
+  <h2 class="section-title">Recognised & <em>certified.</em></h2>
+
+  <div class="awards-grid fade-up">
+    <div class="award-card">
+      <div class="award-icon">🏅</div>
+      <p class="award-name">Persona Award</p>
+      <p class="award-org">Mphasis Ltd — Framework improvements &amp; release support</p>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🤝</div>
+      <p class="award-name">Synergy Workforce Award</p>
+      <p class="award-org">Mphasis Ltd — Collaboration &amp; adaptability</p>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">🌿</div>
+      <p class="award-name">Laurel Award</p>
+      <p class="award-org">Mphasis Ltd — Ownership during critical deliveries</p>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">⭐</div>
+      <p class="award-name">Kudos Award</p>
+      <p class="award-org">Mphasis Ltd — Quarterly recognition for product stability</p>
+    </div>
+  </div>
+
+  <div class="fade-up">
+    <div class="cert-row">
+      <div class="cert-icon-wrap">🎓</div>
+      <div>
+        <p class="cert-name">Cambridge Business English Certificate (Preliminary)</p>
+        <p class="cert-by">Certified by University of Cambridge</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-copy">© 2025 Divagar Manivasagan. Built with HTML & CSS.</p>
+  <ul class="footer-links">
+    <li><a href="mailto:divagar429@gmail.com">Email</a></li>
+    <li><a href="https://www.linkedin.com/in/divagar-manivasagan" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <li><a href="https://github.com/divagar1102" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    <li><a href="tel:+919345727714">Phone</a></li>
+  </ul>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 50 ? '0.8rem 3rem' : '1.25rem 3rem';
+  });
+</script>
+</body>
+</html>
